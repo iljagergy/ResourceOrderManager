@@ -1,0 +1,68 @@
+{
+  "realm": "resourceflow",
+  "enabled": true,
+  "displayName": "ResourceFlow",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "otpPolicyType": "totp",
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Full ResourceFlow administration" },
+      { "name": "user", "description": "Operational ResourceFlow user" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "resourceflow-web",
+      "name": "ResourceFlow Web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "resourceflow-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": { "included.client.audience": "resourceflow-api", "access.token.claim": "true" }
+        }
+      ]
+    },
+    {
+      "clientId": "resourceflow-api",
+      "name": "ResourceFlow API",
+      "enabled": true,
+      "bearerOnly": true,
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "User",
+      "email": "admin@resourceflow.local",
+      "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Operations",
+      "lastName": "User",
+      "email": "user@resourceflow.local",
+      "credentials": [{ "type": "password", "value": "user", "temporary": false }],
+      "realmRoles": ["user"]
+    }
+  ]
+}
